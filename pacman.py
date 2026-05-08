@@ -131,22 +131,33 @@ def move():
     dot(20, 'yellow')
 
     for point, course in ghosts:
-        if valid(point + course):
-            point.move(course)
-        else:
-            options = [
-                vector(5, 0),
-                vector(-5, 0),
-                vector(0, 5),
-                vector(0, -5),
-            ]
-            plan = choice(options)
-            course.x = plan.x
-            course.y = plan.y
+        options = [
+            vector(5, 0),
+            vector(-5, 0),
+            vector(0, 5),
+            vector(0, -5),
+    ]
 
-        up()
-        goto(point.x + 10, point.y + 10)
-        dot(20, 'red')
+    best = course
+    best_distance = 999999
+
+    for option in options:
+        next_point = point + option
+
+        if valid(next_point):
+            distance = abs(pacman.x - next_point.x) + abs(pacman.y - next_point.y)
+
+            if distance < best_distance:
+                best = option
+                best_distance = distance
+
+    course.x = best.x
+    course.y = best.y
+    point.move(course)
+
+    up()
+    goto(point.x + 10, point.y + 10)
+    dot(20, 'red')
 
     update()
 
